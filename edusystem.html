@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="system" data-palette="1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LJNHS EduSystem</title>
+<link rel="icon" type="image/png" href="ljnhs_logo.png">
+<style>
+:root {
+  --bg:#f3ece4; --surface:#faf6f1; --surface-2:#ece2d6; --rail:#2b211c; --rail-hover:#3d2e26;
+  --rail-active:#54403a; --ink:#2b211c; --muted:#8a7466; --border:#e0d2c3; --primary:#c0502a;
+  --primary-ink:#fff8f2; --accent:#a47864; --danger:#a83418; --glass:rgba(250,246,241,0.78);
+  --shadow:0 8px 28px rgba(43,33,28,0.10); --focus-ring:rgba(192,80,42,0.22);
+  --ok-tint:rgba(192,80,42,0.10); --warn-tint:rgba(164,120,100,0.14); --err-tint:rgba(168,52,24,0.10);
+  --radius:14px; --font:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+}
+html[data-theme="dark"] {
+  --bg:#221a16; --surface:#2c221d; --surface-2:#382b24; --rail:#171110; --rail-hover:#2c221d;
+  --rail-active:#3d2e26; --ink:#f3ece4; --muted:#a47864; --border:#443329; --primary:#d96a40;
+  --primary-ink:#2b211c; --accent:#c9957d; --danger:#e06a4a; --glass:rgba(44,34,29,0.78);
+  --shadow:0 12px 32px rgba(0,0,0,0.45); --focus-ring:rgba(217,106,64,0.30);
+  --ok-tint:rgba(217,106,64,0.14); --warn-tint:rgba(201,149,125,0.14); --err-tint:rgba(224,106,74,0.14);
+}
+/* ---- Palette 1 (Main): Oath Cream #F3ECE4 · Espresso #2B211C · Terracota #C0502A · Mocha Mousse #A47864 ---- */
+html[data-palette="1"] {
+  --bg:#f3ece4; --surface:#faf6f1; --surface-2:#ece2d6; --rail:#2b211c; --rail-hover:#3d2e26;
+  --rail-active:#54403a; --ink:#2b211c; --muted:#8a7466; --border:#e0d2c3; --primary:#c0502a;
+  --primary-ink:#fff8f2; --accent:#a47864; --danger:#a83418; --glass:rgba(250,246,241,0.78);
+  --shadow:0 8px 28px rgba(43,33,28,0.10); --focus-ring:rgba(192,80,42,0.22);
+  --ok-tint:rgba(192,80,42,0.10); --warn-tint:rgba(164,120,100,0.14); --err-tint:rgba(168,52,24,0.10);
+  --rail-ink:#f3ece4; --rail-soft:#a47864; --scrim:rgba(43,33,28,0.45);
+}
+html[data-palette="1"][data-theme="dark"] {
+  --bg:#221a16; --surface:#2c221d; --surface-2:#382b24; --rail:#171110; --rail-hover:#2c221d;
+  --rail-active:#3d2e26; --ink:#f3ece4; --muted:#a47864; --border:#443329; --primary:#d96a40;
+  --primary-ink:#2b211c; --accent:#c9957d; --danger:#e06a4a; --glass:rgba(44,34,29,0.78);
+  --shadow:0 12px 32px rgba(0,0,0,0.45); --focus-ring:rgba(217,106,64,0.30);
+  --ok-tint:rgba(217,106,64,0.14); --warn-tint:rgba(201,149,125,0.14); --err-tint:rgba(224,106,74,0.14);
+  --rail-ink:#f3ece4; --rail-soft:#c9957d; --scrim:rgba(0,0,0,0.55);
+}
+/* ---- Palette 2: #FDFCFA · #E2EDED · #BED0CE · #465C59 · #CFA12C ---- */
+html[data-palette="2"] {
+  --bg:#fdfcfa; --surface:#ffffff; --surface-2:#e2eded; --rail:#2f423f; --rail-hover:#3c524e;
+  --rail-active:#465c59; --ink:#24312e; --muted:#6b7d79; --border:#d4e0dd; --primary:#465c59;
+  --primary-ink:#fdfcfa; --accent:#cfa12c; --danger:#a83418; --glass:rgba(255,255,255,0.78);
+  --shadow:0 8px 28px rgba(70,92,89,0.10); --focus-ring:rgba(70,92,89,0.24);
+  --ok-tint:rgba(70,92,89,0.10); --warn-tint:rgba(207,161,44,0.14); --err-tint:rgba(168,52,24,0.10);
+  --rail-ink:#fdfcfa; --rail-soft:#bed0ce; --scrim:rgba(36,49,46,0.45);
+}
+html[data-palette="2"][data-theme="dark"] {
+  --bg:#171c1b; --surface:#1f2625; --surface-2:#283130; --rail:#101514; --rail-hover:#1f2625;
+  --rail-active:#2a3433; --ink:#e2eded; --muted:#bed0ce; --border:#33403e; --primary:#bed0ce;
+  --primary-ink:#1c2423; --accent:#dfb954; --danger:#e06a4a; --glass:rgba(31,38,37,0.78);
+  --shadow:0 12px 32px rgba(0,0,0,0.45); --focus-ring:rgba(190,208,206,0.30);
+  --ok-tint:rgba(190,208,206,0.12); --warn-tint:rgba(223,185,84,0.14); --err-tint:rgba(224,106,74,0.14);
+  --rail-ink:#e2eded; --rail-soft:#bed0ce; --scrim:rgba(0,0,0,0.55);
+}
+/* ---- Palette 3: Violet #A05AFF · Teal #1BCFB4 · Sky #4BCBEB · Coral #FE9496 · Purple #9E58FF ---- */
+html[data-palette="3"] {
+  --bg:#f6f0ff; --surface:#ffffff; --surface-2:#ece3fb; --rail:#31184f; --rail-hover:#45216e;
+  --rail-active:#5c2b93; --ink:#2a1a45; --muted:#7a6a99; --border:#e2d6f7; --primary:#9e58ff;
+  --primary-ink:#ffffff; --accent:#4bcbeb; --danger:#fe9496; --glass:rgba(255,255,255,0.78);
+  --shadow:0 8px 28px rgba(94,47,160,0.12); --focus-ring:rgba(158,88,255,0.22);
+  --ok-tint:rgba(27,207,180,0.12); --warn-tint:rgba(75,203,235,0.14); --err-tint:rgba(254,148,150,0.18);
+  --rail-ink:#f6f0ff; --rail-soft:#b9a6e6; --scrim:rgba(42,26,69,0.45);
+}
+html[data-palette="3"][data-theme="dark"] {
+  --bg:#171126; --surface:#201836; --surface-2:#2a1f47; --rail:#0e0a19; --rail-hover:#201836;
+  --rail-active:#2e2150; --ink:#efe8ff; --muted:#b9a6e6; --border:#37295c; --primary:#a05aff;
+  --primary-ink:#ffffff; --accent:#1bcfb4; --danger:#fe9496; --glass:rgba(32,24,54,0.78);
+  --shadow:0 12px 32px rgba(0,0,0,0.45); --focus-ring:rgba(160,90,255,0.32);
+  --ok-tint:rgba(27,207,180,0.14); --warn-tint:rgba(75,203,235,0.14); --err-tint:rgba(254,148,150,0.16);
+  --rail-ink:#efe8ff; --rail-soft:#b9a6e6; --scrim:rgba(0,0,0,0.55);
+}
+/* ---- Palette 4: Green #2B7A5B · Mint #CFECE3 · Light #F5F6F5 · White · Sage #87BFA9 · Gray #6B7280 ---- */
+html[data-palette="4"] {
+  --bg:#f5f6f5; --surface:#ffffff; --surface-2:#e2e6e4; --rail:#1e5540; --rail-hover:#26684d;
+  --rail-active:#2b7a5b; --ink:#1f2a25; --muted:#6b7280; --border:#e2e6e4; --primary:#2b7a5b;
+  --primary-ink:#ffffff; --accent:#eab308; --danger:#8b2d7b; --info:#6e78b8; --glass:rgba(255,255,255,0.78);
+  --shadow:0 8px 28px rgba(43,122,91,0.10); --focus-ring:rgba(43,122,91,0.22);
+  --ok-tint:rgba(135,191,169,0.18); --warn-tint:rgba(234,179,8,0.14); --err-tint:rgba(139,45,123,0.10);
+  --rail-ink:#f5f6f5; --rail-soft:#cfece3; --scrim:rgba(31,42,37,0.45);
+}
+html[data-palette="4"][data-theme="dark"] {
+  --bg:#131714; --surface:#1a201c; --surface-2:#232b26; --rail:#0d120f; --rail-hover:#1a201c;
+  --rail-active:#24332b; --ink:#e7ebe9; --muted:#9fb2a8; --border:#2c3831; --primary:#87bfa9;
+  --primary-ink:#12281f; --accent:#eab308; --danger:#c45fb1; --info:#6e78b8; --glass:rgba(26,32,28,0.78);
+  --shadow:0 12px 32px rgba(0,0,0,0.45); --focus-ring:rgba(135,191,169,0.30);
+  --ok-tint:rgba(135,191,169,0.14); --warn-tint:rgba(234,179,8,0.14); --err-tint:rgba(196,95,177,0.16);
+  --rail-ink:#e7ebe9; --rail-soft:#cfece3; --scrim:rgba(0,0,0,0.55);
+}
+
+* { box-sizing:border-box; margin:0; padding:0; }
+::selection { background:var(--primary); color:var(--primary-ink); }
+.btn-primary:focus-visible, .btn:focus-visible, button:focus-visible,
+a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline:2px solid var(--primary); outline-offset:2px;
+}
+body { font-family:var(--font); background:var(--bg); color:var(--ink); min-height:100vh;
+  line-height:1.45; transition:background .25s ease,color .25s ease; }
+body.drawer-open { overflow:hidden; }
+body:has(#authScreen:not(.hidden)) .menu-btn,
+body.drawer-open .menu-btn { display:none; }
+
+/* ============ AUTH ============ */
+.auth-screen {
+  position:fixed; inset:0; z-index:1000; display:flex; align-items:center; justify-content:center;
+  padding:20px;
+  background:
+    radial-gradient(circle at 18% 22%, var(--focus-ring), transparent 46%),
+    radial-gradient(circle at 82% 78%, var(--warn-tint), transparent 46%),
+    var(--bg);
+}
+.auth-screen::before {
+  content:""; position:absolute; inset:0;
+  background:url("ljnhs_logo.png") center / contain no-repeat; opacity:0.10; pointer-events:none;
+}
+.auth-screen.hidden { display:none; }
+.auth-card {
+  width:100%; max-width:440px; position:relative; z-index:1; padding:34px 30px;
+  background:var(--glass); backdrop-filter:blur(16px) saturate(1.4);
+  -webkit-backdrop-filter:blur(16px) saturate(1.4);
+  border:1px solid var(--border); border-radius:20px; box-shadow:var(--shadow);
+  animation:fadeUp .4s ease;
+}
+.auth-brand { display:flex; flex-direction:column; align-items:center; gap:10px; margin-bottom:20px; text-align:center; }
+.auth-logo { width:58px; height:58px; object-fit:contain; border:1px solid var(--border); border-radius:50%; background:#fff; }
+.auth-title { font-size:1.2rem; font-weight:700; }
+.auth-sub { font-size:0.84rem; color:var(--muted); }
+.form-group { margin-bottom:14px; }
+label { display:block; font-size:0.82rem; font-weight:600; margin-bottom:5px; }
+input, select, textarea {
+  width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--border);
+  background:var(--surface); color:var(--ink); font-family:inherit; font-size:0.9rem;
+  caret-color:var(--primary); accent-color:var(--primary);
+  outline:none; transition:border-color .2s, box-shadow .2s;
+}
+input:focus, select:focus, textarea:focus { border-color:var(--primary); box-shadow:0 0 0 3px var(--focus-ring); }
+.password-field { position:relative; }
+.password-field input { padding-right:46px; }
+.password-toggle {
+  position:absolute; right:8px; top:50%; transform:translateY(-50%);
+  width:34px; height:34px; padding:0; border:none; border-radius:8px;
+  background:transparent; color:var(--muted); cursor:pointer;
+  font-size:1.05rem; line-height:1;
+}
+.password-toggle:hover { background:var(--surface-2); color:var(--ink); }
+.password-toggle:focus-visible { outline:2px solid var(--primary); outline-offset:1px; }
+.student-section-group { border:1px solid var(--border); border-radius:12px; margin-bottom:12px; overflow:hidden; }
+.student-section-toggle {
+  width:100%; display:flex; align-items:center; justify-content:space-between;
+  gap:10px; padding:12px 14px; border:none; background:var(--surface-2);
+  color:var(--ink); cursor:pointer; font-family:inherit; font-size:0.92rem; font-weight:700;
+  text-align:left;
+}
+.student-section-toggle:hover { background:var(--border); }
+.student-section-toggle:focus-visible { outline:2px solid var(--primary); outline-offset:-2px; }
+.student-section-toggle .section-arrow { transition:transform .15s ease; }
+.student-section-toggle[aria-expanded="true"] .section-arrow { transform:rotate(90deg); }
+.student-section-details { padding:0 14px 12px; }
+.student-section-details[hidden] { display:none; }
+.student-section-details table { margin-top:8px; }
+.student-section-empty { padding:14px; color:var(--muted); }
+.btn {
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  padding:9px 15px; border-radius:10px; border:1px solid transparent;
+  font-size:0.86rem; font-weight:600; cursor:pointer; font-family:inherit;
+  transition:transform .15s ease, opacity .15s ease, background .15s ease;
+}
+.btn:active { transform:scale(0.98); }
+.btn:disabled { opacity:0.6; cursor:not-allowed; }
+.btn-primary { background:var(--primary); color:var(--primary-ink); }
+.btn-primary:hover { opacity:0.92; }
+.btn-secondary { background:var(--surface-2); color:var(--ink); border-color:var(--border); }
+.btn-danger { background:var(--danger); color:#fff; }
+.btn-full { width:100%; }
+.btn-sm { padding:6px 10px; font-size:0.78rem; border-radius:8px; }
+.link-btn {
+  background:none; border:none; color:var(--primary); font-size:0.82rem; font-weight:600;
+  cursor:pointer; text-decoration:underline; font-family:inherit; padding:0;
+}
+.msg {
+  margin-top:12px; padding:9px 12px; border-radius:10px; font-size:0.82rem; display:none;
+}
+.msg.error { display:block; background:var(--err-tint); color:var(--danger); border:1px solid var(--danger); }
+.msg.ok { display:block; background:var(--ok-tint); color:var(--primary); border:1px solid var(--primary); }
+
+/* modal */
+.modal-backdrop {
+  position:fixed; inset:0; z-index:1200; background:var(--scrim);
+  display:none; align-items:center; justify-content:center; padding:20px;
+}
+.modal-backdrop.open { display:flex; }
+.modal {
+  width:100%; max-width:420px; background:var(--surface); border:1px solid var(--border);
+  border-radius:16px; box-shadow:var(--shadow); padding:24px; animation:fadeUp .3s ease;
+}
+.modal h3 { margin-bottom:6px; }
+.modal p.hint { font-size:0.82rem; color:var(--muted); margin-bottom:14px; }
+.modal-actions { display:flex; gap:8px; justify-content:flex-end; margin-top:16px; }
+.modal-actions .btn { width:auto; }
+
+/* ============ APP SHELL ============ */
+.app-shell { display:none; }
+.app-shell.visible { display:block; }
+.sidebar {
+  position:fixed; left:0; top:0; bottom:0; width:250px; background:var(--rail);
+  color:var(--rail-ink); display:flex; flex-direction:column; padding:22px 14px; z-index:900;
+  transition:transform .25s ease;
+}
+.sidebar-brand { display:flex; align-items:center; gap:10px; padding:0 8px 18px; border-bottom:1px solid var(--rail-soft); }
+.sidebar-brand img { width:42px; height:42px; border-radius:50%; object-fit:contain; background:#fff; }
+.sidebar-brand-text h3 { font-size:0.98rem; color:var(--rail-ink); }
+.sidebar-brand-text span { font-size:0.74rem; color:var(--rail-soft); }
+.nav { display:flex; flex-direction:column; gap:4px; margin-top:16px; flex:1; }
+.nav a {
+  display:flex; align-items:center; gap:10px; color:var(--rail-soft); text-decoration:none;
+  padding:10px 12px; border-radius:10px; font-size:0.88rem; font-weight:600;
+  transition:background .15s ease, color .15s ease;
+}
+.nav a:hover { background:var(--rail-hover); color:var(--rail-ink); }
+.nav a.active { background:var(--rail-active); color:var(--rail-ink); }
+.nav a .ico { width:20px; text-align:center; }
+.sidebar-foot { padding:14px 8px 0; border-top:1px solid var(--rail-soft); font-size:0.76rem; color:var(--rail-soft); }
+.logout-btn {
+  width:100%; margin-top:10px; background:var(--rail-hover); color:var(--rail-ink);
+  border:1px solid var(--rail-soft); border-radius:10px; padding:9px;
+  font-size:0.84rem; font-weight:600; cursor:pointer; font-family:inherit;
+}
+.logout-btn:hover { background:var(--danger); color:#fff; }
+.menu-btn {
+  display:none; position:fixed; top:12px; left:12px; z-index:1100; width:42px; height:42px;
+  border-radius:12px; background:var(--rail); color:var(--rail-ink); border:none; cursor:pointer;
+  font-size:1.15rem; box-shadow:var(--shadow);
+}
+.drawer-mask { display:none; position:fixed; inset:0; z-index:850; background:var(--scrim); }
+.drawer-mask.open { display:block; }
+
+.main { margin-left:250px; padding:26px 28px 20px; max-width:1200px; }
+.view { display:none; }
+.view.active { display:block; animation:fadeUp .3s ease; }
+.view-head { margin-bottom:18px; }
+.view-head h2 { font-size:1.3rem; }
+.view-head p { font-size:0.84rem; color:var(--muted); margin-top:2px; }
+
+/* cards */
+.card {
+  background:var(--glass); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow);
+  padding:20px; margin-bottom:18px;
+}
+.card h3 { margin-bottom:12px; font-size:1rem; }
+.metric-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:14px; }
+.metric {
+  background:var(--glass); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow);
+  padding:16px; text-align:center; animation:fadeUp .35s ease both;
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.metric:hover { transform:translateY(-3px); box-shadow:0 14px 34px var(--focus-ring); }
+.metric .num { font-size:1.7rem; font-weight:700; color:var(--primary); }
+.metric .lbl { font-size:0.76rem; color:var(--muted); margin-top:4px; font-weight:600; }
+.metric input.metric-edit {
+  font-size:1.15rem; text-align:center; padding:6px; margin-top:4px;
+}
+.metric.has-change .num { color:var(--accent); }
+
+table { width:100%; border-collapse:collapse; font-size:0.86rem; }
+th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--border); }
+th { font-size:0.76rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); }
+tr:last-child td { border-bottom:none; }
+tbody tr { transition:background .12s ease; }
+tbody tr:hover { background:var(--surface-2); }
+.table-wrap { overflow-x:auto; }
+.portal-frame-wrap {
+  height:calc(100vh - 150px);
+  min-height:620px;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  overflow:hidden;
+  background:var(--surface);
+  box-shadow:var(--shadow);
+}
+.portal-frame {
+  width:100%;
+  height:100%;
+  border:none;
+  display:block;
+}
+.chip {
+  display:inline-block; padding:3px 10px; border-radius:999px; font-size:0.72rem; font-weight:600;
+  background:var(--surface-2); color:var(--muted); border:1px solid var(--border);
+}
+.chip.ok { background:var(--ok-tint); color:var(--primary); }
+.chip.warn { background:var(--warn-tint); color:var(--accent); }
+
+.link-card {
+  display:flex; align-items:center; gap:14px; padding:18px; text-decoration:none; color:var(--ink);
+}
+.link-card:hover { transform:translateY(-2px); }
+.link-card .big-ico { font-size:1.8rem; }
+.link-card strong { display:block; }
+.link-card span { font-size:0.82rem; color:var(--muted); }
+
+.setting-row {
+  display:flex; align-items:center; justify-content:space-between; gap:14px;
+  padding:12px 0; border-bottom:1px solid var(--border); flex-wrap:wrap;
+}
+.setting-row:last-child { border-bottom:none; }
+.setting-row .lbl { font-size:0.88rem; font-weight:600; }
+.setting-row .sub { font-size:0.78rem; color:var(--muted); }
+.theme-options, .palette-options { display:flex; gap:8px; flex-wrap:wrap; }
+.theme-options button, .palette-options button {
+  padding:8px 14px; border-radius:10px; border:1px solid var(--border); background:var(--surface-2);
+  color:var(--ink); font-size:0.82rem; font-weight:600; cursor:pointer; font-family:inherit;
+}
+.theme-options button.active, .palette-options button.active {
+  background:var(--primary); color:var(--primary-ink); border-color:var(--primary);
+}
+.swatch { display:inline-block; width:12px; height:12px; border-radius:50%; margin-right:6px; vertical-align:middle; }
+
+/* scrollbars */
+::-webkit-scrollbar { width:10px; height:10px; }
+::-webkit-scrollbar-track { background:var(--surface-2); }
+::-webkit-scrollbar-thumb { background:var(--accent); border-radius:6px; border:2px solid var(--surface-2); }
+::-webkit-scrollbar-thumb:hover { background:var(--primary); }
+::selection { background:var(--primary); color:var(--primary-ink); }
+
+/* toasts */
+.toast-wrap { position:fixed; right:18px; bottom:18px; z-index:2000; display:flex; flex-direction:column; gap:8px; }
+.toast {
+  background:var(--rail); color:var(--rail-ink); padding:11px 16px; border-radius:12px; font-size:0.84rem;
+  box-shadow:var(--shadow); animation:fadeUp .25s ease; max-width:340px;
+}
+.toast.error { background:var(--danger); }
+.toast.ok { background:var(--primary); }
+
+footer.site-footer {
+  margin-left:250px; padding:16px 28px; text-align:center; color:var(--muted);
+  font-size:0.8rem; border-top:1px solid var(--border);
+}
+
+.empty { color:var(--muted); font-size:0.86rem; padding:14px 0; }
+.loader { font-size:0.86rem; color:var(--muted); padding:14px 0; }
+
+@keyframes fadeUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+
+@media (max-width:768px) {
+  .menu-btn { display:block; }
+  .sidebar { transform:translateX(-100%); }
+  body.drawer-open .sidebar { transform:translateX(0); }
+  .main, footer.site-footer { margin-left:0; }
+  .main { padding:64px 16px 20px; }
+}
+</style>
+</head>
+<body>
+
+<button class="menu-btn" id="menuBtn" title="Menu">☰</button>
+<div class="drawer-mask" id="drawerMask"></div>
+
+<!-- ============ LOGIN ============ -->
+<div class="auth-screen" id="authScreen">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <img class="auth-logo" src="ljnhs_logo.png" alt="LJNHS logo">
+      <div>
+        <div class="auth-title">LJNHS EduSystem</div>
+        <div class="auth-sub">Lopez Jaena National High School</div>
+      </div>
+    </div>
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" autocomplete="username" required>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="password-field">
+          <input type="password" id="password" autocomplete="current-password" required>
+          <button type="button" class="password-toggle" id="passwordToggle" aria-label="Show password" aria-pressed="false" title="Show password">👁</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="role">Account Type</label>
+        <select id="role">
+          <option value="student">Student</option>
+          <option value="teacher">Teacher / Adviser</option>
+          <option value="admin">Administrator</option>
+          <option value="main_admin">Main Administrator</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary btn-full" id="loginBtn">Sign In</button>
+      <div class="msg" id="loginMsg"></div>
+    </form>
+    <p style="text-align:center; margin-top:14px;">
+      <button type="button" class="link-btn" id="forgotLink">Forgot username or password?</button>
+    </p>
+  </div>
+</div>
+
+<!-- forgot credentials modal -->
+<div class="modal-backdrop" id="forgotModal">
+  <div class="modal">
+    <h3>Recover Credentials</h3>
+    <p class="hint">Enter your username, recovery email, or contact number. We will send your account credentials to your registered recovery contact.</p>
+    <div class="form-group">
+      <label for="forgotIdentifier">Username, email, or contact number</label>
+      <input type="text" id="forgotIdentifier">
+    </div>
+    <div class="form-group">
+      <label for="forgotPref">Send via</label>
+      <select id="forgotPref">
+        <option value="email">Email</option>
+        <option value="sms">SMS (opens a text draft)</option>
+      </select>
+    </div>
+    <button class="btn btn-primary btn-full" id="forgotSendBtn">Send Credentials</button>
+    <div class="msg" id="forgotMsg"></div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="forgotCloseBtn">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div class="app-shell" id="appShell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <img src="ljnhs_logo.png" alt="LJNHS logo">
+      <div class="sidebar-brand-text">
+        <h3>LJNHS EduSystem</h3>
+        <span>School Website</span>
+      </div>
+    </div>
+    <nav class="nav" id="nav">
+      <a href="#" data-view="dashboard" class="active"><span class="ico">▦</span> Dashboard</a>
+      <a href="#" data-view="students"><span class="ico">◉</span> Students</a>
+      <a href="#" data-view="teachers"><span class="ico">✎</span> Teachers</a>
+      <a href="#" data-view="classes"><span class="ico">≡</span> Classes</a>
+      <a href="#" data-view="term-grade-result"><span class="ico">∑</span> Term Grade Result</a>
+      <a href="#" data-view="reports-forms"><span class="ico">▤</span> Reports &amp; Forms</a>
+      <a href="#" data-view="school-materials"><span class="ico">▱</span> School Materials</a>
+      <a href="#" data-view="profile"><span class="ico">☺</span> Profile</a>
+      <a href="#" data-view="settings"><span class="ico">⚙</span> Settings</a>
+    </nav>
+    <div class="sidebar-foot">
+      <div id="sidebarUser">—</div>
+      <button class="logout-btn" id="logoutBtn">Sign Out</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- DASHBOARD -->
+    <section class="view active" id="view-dashboard">
+      <div class="view-head">
+        <h2>Dashboard</h2>
+        <p id="dashGreeting">Live school statistics synced from the EduGrade Portal database.</p>
+      </div>
+      <div class="card">
+        <h3>Enrolment &amp; Attendance</h3>
+        <div class="metric-grid" id="metricsEnrolment"></div>
+      </div>
+      <div class="card">
+        <h3>Personnel</h3>
+        <div class="metric-grid" id="metricsPersonnel"></div>
+      </div>
+      <div class="card" id="dashEditCard" style="display:none;">
+        <h3>Edit Metrics</h3>
+        <p style="font-size:0.82rem; color:var(--muted); margin-bottom:12px;">
+          Update the school statistics. Each change is recorded with your name and the time it was made.
+        </p>
+        <div class="metric-grid" id="metricsEdit"></div>
+        <div style="margin-top:14px; display:flex; gap:8px; justify-content:flex-end;">
+          <button class="btn btn-primary" id="saveMetricsBtn">Save Changes</button>
+        </div>
+        <div class="msg" id="metricsMsg"></div>
+      </div>
+      <div class="card">
+        <h3>Grade Level Summary</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Grade Level</th><th>Number of Sections</th><th>Total Students</th><th>Total Male</th><th>Total Female</th></tr>
+            </thead>
+            <tbody id="sectionsBody">
+              <tr><td colspan="5" class="loader">Loading sections…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Recent Updates</h3>
+        <div id="updatesList" class="empty">Loading updates…</div>
+      </div>
+    </section>
+
+    <!-- STUDENTS -->
+    <section class="view" id="view-students">
+      <div class="view-head">
+        <h2>Students</h2>
+        <p id="studentsCount">Synced live from the EduGrade Portal database.</p>
+      </div>
+      <div class="card">
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+          <input type="search" id="studentSearch" placeholder="Search name, username, or section…" style="flex:1; min-width:200px;">
+          <select id="studentGradeFilter" style="width:auto;"><option value="">All grade levels</option></select>
+        </div>
+        <div id="studentsWrap"><div class="empty">Loading students…</div></div>
+      </div>
+    </section>
+
+    <!-- TEACHERS -->
+    <section class="view" id="view-teachers">
+      <div class="view-head">
+        <h2>Teachers</h2>
+        <p id="teachersCount">Synced live from the EduGrade Portal database.</p>
+      </div>
+      <div class="card">
+        <input type="search" id="teacherSearch" placeholder="Search name, username, or subject…" style="margin-bottom:14px;">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Username</th><th>Category</th><th>Role</th><th>Subject</th><th>Grade</th><th>Section</th></tr></thead>
+            <tbody id="teachersBody">
+              <tr><td colspan="7" class="loader">Loading teachers…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLASSES -->
+    <section class="view" id="view-classes">
+      <div class="view-head">
+        <h2>Classes</h2>
+        <p>Sections, advisers, and class sizes per grade level.</p>
+      </div>
+      <div id="classesWrap"><div class="empty">Loading classes…</div></div>
+    </section>
+
+    <!-- TERM GRADE RESULT -->
+    <section class="view" id="view-term-grade-result">
+      <div class="view-head">
+        <h2>Term Grade Result</h2>
+        <p>Grades are managed in the EduGrade Portal.</p>
+      </div>
+      <div class="portal-frame-wrap">
+        <iframe class="portal-frame" src="https://serr-prinz.github.io/EduGradePortal-Website/EduGradePortal.html" title="EduGrade Portal" allowfullscreen></iframe>
+      </div>
+    </section>
+
+    <!-- REPORTS & FORMS -->
+    <section class="view" id="view-reports-forms">
+      <div class="view-head">
+        <h2>Reports &amp; Forms</h2>
+        <p>School documents stored in the school's Google Drive folder.</p>
+      </div>
+      <div class="card">
+        <a class="btn btn-secondary" href="https://drive.google.com/drive/folders/1NRoKqI4E17kX-5lWParDhMHeDv6Phfmr?usp=sharing" target="_blank" rel="noopener noreferrer">Open School Forms in Google Drive</a>
+      </div>
+    </section>
+
+    <!-- SCHOOL MATERIALS -->
+    <section class="view" id="view-school-materials">
+      <div class="view-head">
+        <h2>School Materials</h2>
+        <p>School materials stored in Google Drive.</p>
+      </div>
+      <p style="margin-bottom:12px;">
+        <a class="btn btn-secondary" href="https://drive.google.com/drive/folders/1BniJpLugmhWJ1mF0wk6eGl50i34E31FT?usp=drive_link" target="_blank" rel="noopener noreferrer">Open in Google Drive</a>
+      </p>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Type</th><th>Last Modified</th></tr></thead>
+            <tbody id="schoolMaterialsBody" data-loaded="false">
+              <tr><td colspan="3" class="loader">Loading school materials…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section class="view" id="view-profile">
+      <div class="view-head">
+        <h2>Profile</h2>
+        <p>Your account details and recovery contacts.</p>
+      </div>
+      <div class="card">
+        <h3>My Account</h3>
+        <div class="form-group">
+          <label for="profileName">Name</label>
+          <input type="text" id="profileName" disabled>
+        </div>
+        <div class="form-group">
+          <label for="profileUsername">Username</label>
+          <input type="text" id="profileUsername" disabled>
+        </div>
+        <div class="form-group">
+          <label for="profileRole">Account Type</label>
+          <input type="text" id="profileRole" disabled>
+        </div>
+        <div class="form-group">
+          <label for="profileEmail">Recovery Email</label>
+          <input type="email" id="profileEmail" placeholder="name@example.com">
+        </div>
+        <div class="form-group">
+          <label for="profilePhone">Recovery Contact Number</label>
+          <input type="text" id="profilePhone" placeholder="+63 9XX XXX XXXX">
+        </div>
+        <button class="btn btn-primary" id="saveProfileBtn">Save Profile</button>
+        <div class="msg" id="profileMsg"></div>
+      </div>
+      <div class="card" id="recoveryCard" style="display:none;">
+        <h3>All Account Recovery Contacts</h3>
+        <p style="font-size:0.82rem; color:var(--muted); margin-bottom:12px;">Main Administrator view — every account's recovery email and contact number.</p>
+        <input type="search" id="recoverySearch" placeholder="Search accounts…" style="margin-bottom:14px;">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Category</th><th>Username</th><th>Name</th><th>Recovery Email</th><th>Contact Number</th></tr></thead>
+            <tbody id="recoveryBody">
+              <tr><td colspan="5" class="loader">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="view" id="view-settings">
+      <div class="view-head">
+        <h2>Settings</h2>
+        <p>Personalize how EduSystem looks on this device.</p>
+      </div>
+      <div class="card">
+        <div class="setting-row">
+          <div>
+            <div class="lbl">Theme</div>
+            <div class="sub">Light, dark, or follow your device setting.</div>
+          </div>
+          <div class="theme-options" id="themeOptions">
+            <button data-theme-opt="light">Light</button>
+            <button data-theme-opt="dark">Dark</button>
+            <button data-theme-opt="system">System</button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div class="lbl">Color Palette</div>
+            <div class="sub">Choose the accent color scheme.</div>
+          </div>
+          <div class="palette-options" id="paletteOptions">
+            <button data-palette-opt="1"><span class="swatch" style="background:#c0502a;"></span>Oath Cream</button>
+            <button data-palette-opt="2"><span class="swatch" style="background:#465c59;"></span>Scholar Slate</button>
+            <button data-palette-opt="3"><span class="swatch" style="background:#9e58ff;"></span>Academic Violet</button>
+            <button data-palette-opt="4"><span class="swatch" style="background:#2b7a5b;"></span>Lagoon Green</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">Copyright 2026. Wel Cliff A. Novero. All rights reserved.</footer>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbyHonmhUU4pj6_zFAH-HNtNtY_gu8tKEuSIgLzHV7QOfBqlyGu4zXihdIqnFooMsp0b/exec";
+
+/* Google Drive folder for Reports & Forms is managed via the Apps Script backend. */
+
+const METRIC_DEFS = [
+  { key:"enrollee",       label:"Enrollees",        group:"enrolment" },
+  { key:"transferredIn",  label:"Transferred In",   group:"enrolment" },
+  { key:"transferredOut", label:"Transferred Out",  group:"enrolment" },
+  { key:"balikAral",      label:"Balik-Aral",       group:"enrolment" },
+  { key:"repeaters",      label:"Repeaters",        group:"enrolment" },
+  { key:"retained",       label:"Retained",         group:"enrolment" },
+  { key:"sardos",         label:"SARDOs",           group:"enrolment" },
+  { key:"teachers",       label:"Teachers",         group:"personnel" },
+  { key:"nonTeaching",    label:"Non-Teaching",     group:"personnel" },
+  { key:"staff",          label:"Staff",            group:"personnel" }
+];
+
+let sessionUser = null;
+let sessionToken = "";
+let directory = null;
+let dashboardData = null;
+let editMetrics = {};
+let recoveryProfiles = [];
+let driveFiles = [], driveLoaded = false, driveLoading = false, driveError = "";
+let formsRequestId = 0;
+let openStudentSections = new Set();
+
+const $ = id => document.getElementById(id);
+
+/* ---------- helpers ---------- */
+async function apiPost(payload) {
+  const res = await fetch(API_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload)
+  });
+  const data = await res.json().catch(() => ({}));
+  if (res.status === 401 || (data && /session (token )?(expired|invalid)/i.test(data.message || ""))) {
+    signOut();
+    throw new Error("Your session has expired. Please sign in again.");
+  }
+  return data;
+}
+
+function escapeHtml(v) {
+  return String(v == null ? "" : v)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+function toast(message, kind) {
+  const el = document.createElement("div");
+  el.className = "toast" + (kind ? " " + kind : "");
+  el.textContent = message;
+  $("toastWrap").appendChild(el);
+  setTimeout(() => el.remove(), 4200);
+}
+
+function showMsg(id, text, ok) {
+  const el = $(id);
+  el.className = "msg " + (ok ? "ok" : "error");
+  el.textContent = text;
+}
+function clearMsg(id) { $(id).className = "msg"; $(id).textContent = ""; }
+
+function isMainAdmin() { return sessionUser && sessionUser.isMainAdmin; }
+function isAdminLevel() { return sessionUser && (sessionUser.role === "admin" || sessionUser.isMainAdmin); }
+function isStudent() {
+  if (!sessionUser) return false;
+  const accountType = sessionUser.role || sessionUser.roleLabel || "";
+  return String(accountType).toLowerCase().replace(/[\s_-]+/g, "") === "student";
+}
+
+function applyRoleRestrictions() {
+  document.querySelectorAll("#nav a").forEach(link => {
+    if (isStudent() && ["students", "teachers", "classes", "reports-forms"].includes(link.dataset.view)) {
+      link.style.display = "none";
+      link.setAttribute("aria-hidden", "true");
+    } else {
+      link.style.display = "";
+      link.removeAttribute("aria-hidden");
+    }
+  });
+}
+
+/* ---------- theme & palette ---------- */
+function applyTheme(pref) {
+  const dark = pref === "dark" || (pref === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+  document.querySelectorAll("#themeOptions button").forEach(b =>
+    b.classList.toggle("active", b.dataset.themeOpt === pref));
+  localStorage.setItem("edusystem_theme", pref);
+}
+function applyPalette(n) {
+  document.documentElement.setAttribute("data-palette", n);
+  document.querySelectorAll("#paletteOptions button").forEach(b =>
+    b.classList.toggle("active", b.dataset.paletteOpt === n));
+  localStorage.setItem("edusystem_palette", n);
+}
+document.querySelectorAll("#themeOptions button").forEach(b =>
+  b.onclick = () => applyTheme(b.dataset.themeOpt));
+document.querySelectorAll("#paletteOptions button").forEach(b =>
+  b.onclick = () => applyPalette(b.dataset.paletteOpt));
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+  if (localStorage.getItem("edusystem_theme") === "system") applyTheme("system");
+});
+
+/* ---------- navigation ---------- */
+function showView(name) {
+  if (isStudent() && ["students", "teachers", "classes", "reports-forms"].includes(name)) {
+    name = "dashboard";
+  }
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  const target = $("view-" + name);
+  if (target) target.classList.add("active");
+  document.querySelectorAll("#nav a").forEach(a =>
+    a.classList.toggle("active", a.dataset.view === name));
+  document.body.classList.remove("drawer-open");
+  $("drawerMask").classList.remove("open");
+  if (name === "profile" && isMainAdmin() && !recoveryProfiles.length) loadRecoveryContacts();
+  if (name === "dashboard" && !directory) loadDirectory();
+  if (name === "school-materials" && $("schoolMaterialsBody").dataset.loaded !== "true") loadSchoolMaterials();
+}
+document.querySelectorAll("#nav a").forEach(a =>
+  a.addEventListener("click", e => { e.preventDefault(); showView(a.dataset.view); }));
+$("menuBtn").onclick = () => {
+  document.body.classList.toggle("drawer-open");
+  $("drawerMask").classList.toggle("open");
+};
+$("drawerMask").onclick = () => {
+  document.body.classList.remove("drawer-open");
+  $("drawerMask").classList.remove("open");
+};
+
+/* ---------- session ---------- */
+function parseTokenClaims(token) {
+  try {
+    const payloadB64 = token.split(".")[1];
+    const json = atob(payloadB64.replace(/-/g, "+").replace(/_/g, "/"));
+    return JSON.parse(decodeURIComponent(escape(json)));
+  } catch (e) { return null; }
+}
+function sessionValid() {
+  if (!sessionToken) return false;
+  const claims = parseTokenClaims(sessionToken);
+  return !!(claims && claims.expiresAt && Date.now() < claims.expiresAt * 1000);
+}
+function signOut() {
+  localStorage.removeItem("edusystem_token");
+  localStorage.removeItem("edusystem_user");
+  sessionToken = ""; sessionUser = null; directory = null; dashboardData = null;
+  $("appShell").classList.remove("visible");
+  $("authScreen").classList.remove("hidden");
+  $("menuBtn").style.display = "none";
+}
+$("logoutBtn").onclick = signOut;
+
+function enterApp() {
+  $("authScreen").classList.add("hidden");
+  $("appShell").classList.add("visible");
+  $("menuBtn").style.display = "";
+  applyRoleRestrictions();
+  const roleLabel = sessionUser.roleLabel || sessionUser.role || "";
+  $("sidebarUser").textContent = `${sessionUser.name || sessionUser.username} · ${roleLabel}`;
+  $("profileName").value = sessionUser.name || "";
+  $("profileUsername").value = sessionUser.username || "";
+  $("profileRole").value = roleLabel;
+  $("dashGreeting").textContent =
+    `Welcome, ${sessionUser.name || sessionUser.username}. Live school statistics synced from the EduGrade Portal database.`;
+  $("recoveryCard").style.display = isMainAdmin() ? "" : "none";
+  $("dashEditCard").style.display = isAdminLevel() ? "" : "none";
+  showView("dashboard");
+  loadDashboard();
+  loadProfile();
+  loadDirectory();
+}
+
+/* ---------- login ---------- */
+$("passwordToggle").addEventListener("click", () => {
+  const password = $("password");
+  const toggle = $("passwordToggle");
+  const showPassword = password.type === "password";
+  password.type = showPassword ? "text" : "password";
+  toggle.setAttribute("aria-label", showPassword ? "Hide password" : "Show password");
+  toggle.setAttribute("title", showPassword ? "Hide password" : "Show password");
+  toggle.setAttribute("aria-pressed", showPassword ? "true" : "false");
+  toggle.textContent = showPassword ? "🙈" : "👁";
+  password.focus();
+});
+
+$("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  clearMsg("loginMsg");
+  const btn = $("loginBtn");
+  btn.disabled = true; btn.textContent = "Signing in…";
+  try {
+    const data = await apiPost({
+      action: "login",
+      username: $("username").value.trim(),
+      password: $("password").value,
+      role: $("role").value
+    });
+    if (data.status === "success") {
+      sessionToken = data.token;
+      sessionUser = data.user;
+      localStorage.setItem("edusystem_token", sessionToken);
+      localStorage.setItem("edusystem_user", JSON.stringify(sessionUser));
+      enterApp();
+    } else {
+      showMsg("loginMsg", data.message || "Sign-in failed. Check your username, password, and account type.");
+    }
+  } catch (err) {
+    showMsg("loginMsg", err.message || "Network error. Please try again.");
+  } finally {
+    btn.disabled = false; btn.textContent = "Sign In";
+  }
+});
+
+/* ---------- forgot credentials ---------- */
+$("forgotLink").onclick = () => { $("forgotModal").classList.add("open"); clearMsg("forgotMsg"); };
+$("forgotCloseBtn").onclick = () => $("forgotModal").classList.remove("open");
+$("forgotModal").addEventListener("click", e => {
+  if (e.target === $("forgotModal")) $("forgotModal").classList.remove("open");
+});
+$("forgotSendBtn").onclick = async () => {
+  clearMsg("forgotMsg");
+  const identifier = $("forgotIdentifier").value.trim();
+  const contactPref = $("forgotPref").value;
+  if (!identifier) { showMsg("forgotMsg", "Enter your username, email, or contact number."); return; }
+  const btn = $("forgotSendBtn");
+  btn.disabled = true; btn.textContent = "Sending…";
+  try {
+    const data = await apiPost({ action: "forgot_credentials", identifier, contactPref });
+    if (data.status === "success") {
+      if (data.sent === "sms" && data.phone && data.smsBody) {
+        showMsg("forgotMsg", data.message || "SMS draft ready.", true);
+        setTimeout(() => {
+          window.location.href = "sms:" + data.phone + "?body=" + encodeURIComponent(data.smsBody);
+        }, 600);
+      } else {
+        showMsg("forgotMsg", data.message || "Credentials sent. Check your recovery contact.", true);
+      }
+    } else {
+      showMsg("forgotMsg", data.message || "Could not send your credentials.");
+    }
+  } catch (err) {
+    showMsg("forgotMsg", err.message || "Network error. Please try again.");
+  } finally {
+    btn.disabled = false; btn.textContent = "Send Credentials";
+  }
+};
+
+/* ---------- dashboard ---------- */
+async function loadDashboard() {
+  try {
+    const data = await apiPost({ action: "dashboard_updates", token: sessionToken });
+    if (data.status === "success") {
+      dashboardData = data;
+      renderDashboard();
+    } else if (data.message) toast(data.message, "error");
+  } catch (err) { toast(err.message || "Could not load dashboard.", "error"); }
+}
+
+function renderDashboard() {
+  const metrics = (dashboardData && dashboardData.metrics) || {};
+  const changes = (dashboardData && dashboardData.updates) || [];
+
+  $("metricsEnrolment").replaceChildren();
+  $("metricsPersonnel").replaceChildren();
+  $("metricsEdit").replaceChildren();
+
+  METRIC_DEFS.filter(m => m.group === "enrolment").forEach((m, i) => {
+    const div = document.createElement("div");
+    div.className = "metric";
+    div.style.animationDelay = (i * 0.05) + "s";
+    div.innerHTML = `<div class="num">${Number(metrics[m.key] || 0).toLocaleString()}</div><div class="lbl">${m.label}</div>`;
+    $("metricsEnrolment").appendChild(div);
+  });
+  METRIC_DEFS.filter(m => m.group === "personnel").forEach((m, i) => {
+    const div = document.createElement("div");
+    div.className = "metric";
+    div.style.animationDelay = (i * 0.05) + "s";
+    div.innerHTML = `<div class="num">${Number(metrics[m.key] || 0).toLocaleString()}</div><div class="lbl">${m.label}</div>`;
+    $("metricsPersonnel").appendChild(div);
+  });
+
+  if (isAdminLevel()) {
+    METRIC_DEFS.forEach(m => {
+      editMetrics[m.key] = Number(metrics[m.key] || 0);
+      const div = document.createElement("div");
+      div.className = "metric";
+      div.innerHTML = `<div class="lbl">${m.label}</div><input class="metric-edit" type="number" min="0" value="${editMetrics[m.key]}" data-key="${m.key}">`;
+      $("metricsEdit").appendChild(div);
+    });
+    $("metricsEdit").querySelectorAll("input.metric-edit").forEach(inp => {
+      inp.addEventListener("input", () => {
+        inp.closest(".metric").classList.toggle("has-change",
+          Number(inp.value) !== editMetrics[inp.dataset.key]);
+      });
+    });
+    $("saveMetricsBtn").onclick = saveMetrics;
+  }
+
+  if (changes.length) {
+    $("updatesList").className = "";
+    $("updatesList").innerHTML = changes.slice(-8).reverse().map(u => {
+      const when = new Date(u.updatedAt).toLocaleString();
+      const detail = (u.changes || []).map(c =>
+        `${labelFor(c.metric)}: ${c.from} → ${c.to}`).join(", ");
+      return `<div style="padding:9px 0; border-bottom:1px solid var(--border);">
+        <strong>${escapeHtml(u.updatedBy)}</strong> <span style="color:var(--muted); font-size:0.78rem;">${escapeHtml(when)}</span><br>
+        <span style="font-size:0.84rem;">${escapeHtml(detail)}</span></div>`;
+    }).join("");
+  } else {
+    $("updatesList").textContent = "No metric updates recorded yet.";
+  }
+
+  renderSections();
+}
+
+function labelFor(key) {
+  const def = METRIC_DEFS.find(m => m.key === key);
+  return def ? def.label : key;
+}
+
+function renderSections() {
+  const sections = (directory && directory.dashboard && directory.dashboard.sections) || [];
+  const uniqueSections = [];
+  const sectionMap = new Map();
+  sections.forEach(section => {
+    const grade = String(section.gradeLevel || "").trim();
+    const sectionName = String(section.sectionName || "").trim();
+    const key = `${grade.toLowerCase()}|${sectionName.toLowerCase()}`;
+    if (!sectionMap.has(key)) {
+      const merged = {
+        ...section,
+        gradeLevel: grade,
+        sectionName,
+        adviserNames: [...new Set(section.adviserNames || [])].filter(Boolean)
+      };
+      sectionMap.set(key, merged);
+      uniqueSections.push(merged);
+      return;
+    }
+    const merged = sectionMap.get(key);
+    merged.adviserNames = [...new Set([...(merged.adviserNames || []), ...(section.adviserNames || [])])].filter(Boolean);
+    ["studentCount", "maleStudentCount", "femaleStudentCount"].forEach(keyName => {
+      merged[keyName] = Math.max(Number(merged[keyName] || 0), Number(section[keyName] || 0));
+    });
+  });
+
+  if (!uniqueSections.length) {
+    $("sectionsBody").innerHTML = `<tr><td colspan="5" class="empty">No sections found yet.</td></tr>`;
+    return;
+  }
+
+  const gradeTotals = new Map();
+  uniqueSections.forEach(section => {
+    const grade = String(section.gradeLevel || "").trim();
+    if (!gradeTotals.has(grade)) {
+      gradeTotals.set(grade, { sections: new Set(), total: 0, male: 0, female: 0 });
+    }
+    const totals = gradeTotals.get(grade);
+    totals.sections.add(String(section.sectionName || "").trim().toLowerCase());
+    totals.total += Number(section.studentCount || 0);
+    totals.male += Number(section.maleStudentCount || 0);
+    totals.female += Number(section.femaleStudentCount || 0);
+  });
+
+  const grades = [...gradeTotals.keys()].sort((a, b) => gradeOrder(a) - gradeOrder(b));
+  $("sectionsBody").innerHTML = grades.map(grade => {
+    const totals = gradeTotals.get(grade);
+    return `<tr>
+      <td><strong>${gradeLabel(grade)}</strong></td>
+      <td>${totals.sections.size.toLocaleString()}</td>
+      <td>${totals.total.toLocaleString()}</td>
+      <td>${totals.male.toLocaleString()}</td>
+      <td>${totals.female.toLocaleString()}</td>
+    </tr>`;
+  }).join("");
+}
+
+async function saveMetrics() {
+  const changes = [];
+  const newValues = {};
+  $("metricsEdit").querySelectorAll("input.metric-edit").forEach(inp => {
+    const key = inp.dataset.key;
+    const val = Math.max(0, Number(inp.value) || 0);
+    newValues[key] = val;
+    if (val !== editMetrics[key]) changes.push({ metric: key, from: editMetrics[key], to: val });
+  });
+  if (!changes.length) { showMsg("metricsMsg", "No changes to save."); return; }
+  const btn = $("saveMetricsBtn");
+  btn.disabled = true; btn.textContent = "Saving…";
+  clearMsg("metricsMsg");
+  try {
+    const data = await apiPost({
+      action: "save_dashboard_update",
+      token: sessionToken,
+      metrics: newValues,
+      changes
+    });
+    if (data.status === "success") {
+      showMsg("metricsMsg", "Metrics saved.", true);
+      Object.assign(editMetrics, newValues);
+      $("metricsEdit").querySelectorAll("input.metric-edit").forEach(inp =>
+        inp.closest(".metric").classList.remove("has-change"));
+      loadDashboard();
+    } else {
+      showMsg("metricsMsg", data.message || "Could not save metrics.");
+    }
+  } catch (err) {
+    showMsg("metricsMsg", err.message || "Network error.");
+  } finally {
+    btn.disabled = false; btn.textContent = "Save Changes";
+  }
+}
+
+/* ---------- directory (students / teachers / classes) ---------- */
+async function loadDirectory() {
+  try {
+    const data = await apiPost({ action: "directory", token: sessionToken });
+    if (data.status === "success") {
+      directory = data;
+      renderDirectory();
+      renderClasses();
+      renderSections();
+    } else if (data.message) toast(data.message, "error");
+  } catch (err) { toast(err.message || "Could not load directory.", "error"); }
+}
+
+function gradeLabel(g) {
+  const s = String(g);
+  return /^grade/i.test(s) ? escapeHtml(s) : "Grade " + escapeHtml(s);
+}
+
+function gradeOrder(g) {
+  const n = Number(String(g || "").replace(/[^0-9.]/g, ""));
+  return Number.isFinite(n) && String(g || "").trim() !== "" ? n : 99;
+}
+
+function renderDirectory() {
+  const students = (directory && directory.students) || [];
+  const teachers = (directory && directory.teachers) || [];
+
+  const grades = [...new Set(students.map(s => s.gradeLevel).filter(Boolean))].sort(
+    (a, b) => Number(a) - Number(b));
+  $("studentGradeFilter").innerHTML =
+    '<option value="">All grade levels</option>' +
+    grades.map(g => `<option value="${escapeHtml(g)}">${gradeLabel(g)}</option>`).join("");
+
+  $("studentsCount").textContent = `${students.length.toLocaleString()} student${students.length === 1 ? "" : "s"} · synced live from the EduGrade Portal database.`;
+  $("teachersCount").textContent = `${teachers.length.toLocaleString()} teacher${teachers.length === 1 ? "" : "s"} · synced live from the EduGrade Portal database.`;
+  renderStudents();
+  renderTeachers();
+}
+
+function renderStudents() {
+  const students = (directory && directory.students) || [];
+  const q = $("studentSearch").value.trim().toLowerCase();
+  const grade = $("studentGradeFilter").value;
+  const list = students.filter(s => {
+    if (grade && String(s.gradeLevel) !== grade) return false;
+    if (!q) return true;
+    return [s.name, s.username, s.sectionName].some(v => String(v || "").toLowerCase().includes(q));
+  });
+  list.sort((a, b) =>
+    gradeOrder(a.gradeLevel) - gradeOrder(b.gradeLevel) ||
+    String(a.sectionName || "").localeCompare(String(b.sectionName || ""), undefined, { sensitivity: "base" }) ||
+    String(a.name || "").localeCompare(String(b.name || ""), undefined, { sensitivity: "base" })
+  );
+  if (!list.length) {
+    $("studentsWrap").innerHTML = '<div class="student-section-empty">No students match your search.</div>';
+    return;
+  }
+
+  const groups = new Map();
+  list.forEach(student => {
+    const studentGrade = String(student.gradeLevel || "").trim();
+    const section = String(student.sectionName || "Unassigned").trim();
+    if (!groups.has(studentGrade)) groups.set(studentGrade, new Map());
+    const gradeSections = groups.get(studentGrade);
+    if (!gradeSections.has(section)) gradeSections.set(section, []);
+    gradeSections.get(section).push(student);
+  });
+
+  groups.forEach(gradeSections => {
+    gradeSections.forEach(sectionStudents => {
+      sectionStudents.sort((a, b) => {
+        const sexRank = sex => {
+          const value = String(sex || "").trim().toLowerCase();
+          if (value === "male" || value === "m") return 0;
+          if (value === "female" || value === "f") return 1;
+          return 2;
+        };
+        return sexRank(a.sex) - sexRank(b.sex) ||
+          String(a.name || "").localeCompare(String(b.name || ""), undefined, {
+            sensitivity: "base",
+            numeric: true
+          });
+      });
+    });
+  });
+
+  $("studentsWrap").innerHTML = [...groups.entries()].map(([studentGrade, gradeSections]) => `
+    ${grade ? "" : `<h3 style="margin:8px 0;">${gradeLabel(studentGrade)}</h3>`}
+    ${[...gradeSections.entries()].map(([section, sectionStudents]) => `
+      ${(() => {
+        const sectionKey = encodeURIComponent(`${studentGrade}|${section}`);
+        const isOpen = openStudentSections.has(sectionKey);
+        return `
+      <div class="student-section-group">
+        <button type="button" class="student-section-toggle" data-section-key="${escapeHtml(sectionKey)}" aria-expanded="${isOpen}">
+          <span>${escapeHtml(section)} <span style="color:var(--muted); font-weight:500;">(${sectionStudents.length})</span></span>
+          <span class="section-arrow" aria-hidden="true">›</span>
+        </button>
+        <div class="student-section-details" ${isOpen ? "" : "hidden"}>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Name</th><th>Username</th><th>Sex</th><th>Status</th></tr></thead>
+              <tbody>
+                ${sectionStudents.map(student => `
+                  <tr>
+                    <td><strong>${escapeHtml(student.name)}</strong></td>
+                    <td>${escapeHtml(student.username || "—")}</td>
+                    <td>${escapeHtml(student.sex || "—")}</td>
+                    <td><span class="chip ok">${escapeHtml(student.status || "Enrolled")}</span></td>
+                  </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>`;
+      })()}
+    `).join("")}
+  `).join("");
+
+  document.querySelectorAll(".student-section-toggle").forEach(button => {
+    button.onclick = () => {
+      const sectionKey = button.dataset.sectionKey;
+      if (openStudentSections.has(sectionKey)) openStudentSections.delete(sectionKey);
+      else openStudentSections.add(sectionKey);
+      renderStudents();
+    };
+  });
+}
+$("studentSearch").oninput = renderStudents;
+$("studentGradeFilter").onchange = () => {
+  openStudentSections.clear();
+  renderStudents();
+};
+
+function renderTeachers() {
+  const teachers = (directory && directory.teachers) || [];
+  const q = $("teacherSearch").value.trim().toLowerCase();
+  const list = teachers.filter(t => {
+    if (!q) return true;
+    return [t.name, t.username, t.subject, t.role, t.sectionName].some(v => String(v || "").toLowerCase().includes(q));
+  });
+  list.sort((a, b) =>
+    gradeOrder(a.gradeLevel) - gradeOrder(b.gradeLevel) ||
+    (a.category === "Adviser" ? 0 : 1) - (b.category === "Adviser" ? 0 : 1) ||
+    String(a.name || "").localeCompare(String(b.name || ""), undefined, { sensitivity: "base" })
+  );
+  $("teachersBody").innerHTML = list.length ? list.map(t => `
+    <tr>
+      <td><strong>${escapeHtml(t.name)}</strong></td>
+      <td>${escapeHtml(t.username)}</td>
+      <td><span class="chip ${t.category === "Adviser" ? "warn" : ""}">${escapeHtml(t.category || "Teacher")}</span></td>
+      <td>${escapeHtml(t.role || "—")}</td>
+      <td>${escapeHtml(t.subject || "—")}</td>
+      <td>${t.gradeLevel ? gradeLabel(t.gradeLevel) : "—"}</td>
+      <td>${escapeHtml(t.sectionName || "—")}</td>
+    </tr>`).join("") : `<tr><td colspan="7" class="empty">No teachers match your search.</td></tr>`;
+}
+$("teacherSearch").oninput = renderTeachers;
+
+function renderClasses() {
+  const sections = (directory && directory.dashboard && directory.dashboard.sections) || [];
+  const byGrade = {};
+  sections.forEach(s => {
+    const g = s.gradeLevel || "—";
+    (byGrade[g] = byGrade[g] || []).push(s);
+  });
+  const grades = Object.keys(byGrade).sort((a, b) => Number(a) - Number(b));
+  if (!grades.length) { $("classesWrap").innerHTML = '<div class="empty">No classes found yet.</div>'; return; }
+  $("classesWrap").innerHTML = grades.map(g => {
+    const rows = byGrade[g].map(s => `
+      <tr>
+        <td><strong>${escapeHtml(s.sectionName)}</strong></td>
+        <td>${escapeHtml((s.adviserNames || []).join(", ") || "—")}</td>
+        <td>${Number(s.studentCount || 0).toLocaleString()}</td>
+        <td>${Number(s.maleStudentCount || 0).toLocaleString()}</td>
+        <td>${Number(s.femaleStudentCount || 0).toLocaleString()}</td>
+      </tr>`).join("");
+    return `<div class="card">
+      <h3>${gradeLabel(g)}</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Section</th><th>Adviser(s)</th><th>Total</th><th>Male</th><th>Female</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div></div>`;
+  }).join("");
+}
+
+/* ---------- profile ---------- */
+async function loadProfile() {
+  try {
+    const data = await apiPost({ action: "profile", token: sessionToken });
+    if (data.status === "success" && data.profile) {
+      $("profileEmail").value = data.profile.email || "";
+      $("profilePhone").value = data.profile.phone || "";
+    }
+  } catch (err) { /* non-blocking */ }
+}
+$("saveProfileBtn").onclick = async () => {
+  clearMsg("profileMsg");
+  const btn = $("saveProfileBtn");
+  btn.disabled = true; btn.textContent = "Saving…";
+  try {
+    const data = await apiPost({
+      action: "save_profile",
+      token: sessionToken,
+      email: $("profileEmail").value.trim(),
+      phone: $("profilePhone").value.trim()
+    });
+    if (data.status === "success") {
+      showMsg("profileMsg", "Profile saved.", true);
+      toast("Profile saved.", "ok");
+    } else {
+      showMsg("profileMsg", data.message || "Could not save profile.");
+    }
+  } catch (err) {
+    showMsg("profileMsg", err.message || "Network error.");
+  } finally {
+    btn.disabled = false; btn.textContent = "Save Profile";
+  }
+};
+
+/* ---------- recovery contacts (Main Admin) ---------- */
+async function loadRecoveryContacts() {
+  try {
+    const data = await apiPost({ action: "recovery_contacts", token: sessionToken });
+    if (data.status === "success") {
+      recoveryProfiles = data.profiles || [];
+      renderRecovery();
+    } else if (data.message) toast(data.message, "error");
+  } catch (err) { toast(err.message || "Could not load recovery contacts.", "error"); }
+}
+function renderRecovery() {
+  const q = $("recoverySearch").value.trim().toLowerCase();
+  const list = recoveryProfiles.filter(p => {
+    if (!q) return true;
+    return [p.username, p.name, p.email, p.phone, p.category].some(v => String(v || "").toLowerCase().includes(q));
+  });
+  $("recoveryBody").innerHTML = list.length ? list.map(p => `
+    <tr>
+      <td><span class="chip">${escapeHtml(p.category || "—")}</span></td>
+      <td><strong>${escapeHtml(p.username)}</strong></td>
+      <td>${escapeHtml(p.name)}</td>
+      <td>${escapeHtml(p.email || "—")}</td>
+      <td>${escapeHtml(p.phone || "—")}</td>
+    </tr>`).join("") : `<tr><td colspan="5" class="empty">No accounts match your search.</td></tr>`;
+}
+$("recoverySearch").oninput = renderRecovery;
+
+/* ---------- School Materials ---------- */
+async function loadSchoolMaterials() {
+  const body = $("schoolMaterialsBody");
+  body.innerHTML = `<tr><td colspan="3" class="loader">Loading school materials…</td></tr>`;
+  try {
+    const data = await apiPost({ action: "school_material_files", token: sessionToken });
+    if (data.status !== "success" || !Array.isArray(data.files)) {
+      throw new Error(data.message || "Could not load school materials.");
+    }
+    const gradeNumber = name => {
+      const match = String(name || "").match(/(?:grade|g)?\s*(\d+)/i);
+      return match ? Number(match[1]) : 999;
+    };
+    const files = data.files.slice().sort((a, b) => {
+      const gradeDiff = gradeNumber(a.name) - gradeNumber(b.name);
+      return gradeDiff || String(a.name).localeCompare(String(b.name), undefined, { numeric: true, sensitivity: "base" });
+    });
+    body.dataset.loaded = "true";
+    body.innerHTML = files.length ? files.map(file => `
+      <tr>
+        <td><a href="${escapeHtml(file.webUrl || "#")}" target="_blank" rel="noopener noreferrer"><strong>${escapeHtml(file.name)}</strong></a></td>
+        <td>${escapeHtml(file.type || "Folder")}</td>
+        <td>${escapeHtml(formatDriveDate(file.lastModifiedDateTime))}</td>
+      </tr>`).join("") : `<tr><td colspan="3" class="empty">No school materials found.</td></tr>`;
+  } catch (err) {
+    body.dataset.loaded = "false";
+    if (/unknown account action/i.test(err.message || "")) {
+      body.innerHTML = `<tr><td colspan="3">
+        <div style="height:520px; overflow:hidden;">
+          <iframe src="https://drive.google.com/embeddedfolderview?id=1BniJpLugmhWJ1mF0wk6eGl50i34E31FT#list" title="School Materials" style="width:100%; height:100%; border:0;"></iframe>
+        </div>
+      </td></tr>`;
+    } else {
+      body.innerHTML = `<tr><td colspan="3" class="empty">${escapeHtml(err.message || "Could not load school materials.")}</td></tr>`;
+    }
+  }
+}
+
+/* ---------- Google Drive (Reports & Forms) ---------- */
+async function loadDriveFiles() {
+  const requestId = ++formsRequestId;
+  driveLoading = true; driveError = "";
+  renderForms();
+  try {
+    const data = await apiPost({ action: "drive_files", token: sessionToken });
+    if (requestId !== formsRequestId) return;
+    if (data.status === "success" && Array.isArray(data.files)) {
+      driveFiles = data.files;
+      driveLoaded = true;
+    } else {
+      throw new Error(data.message || "Could not load files from Google Drive.");
+    }
+  } catch (err) {
+    if (requestId !== formsRequestId) return;
+    driveError = err.message || "Could not load files from Google Drive.";
+  } finally {
+    if (requestId === formsRequestId) {
+      driveLoading = false;
+      renderForms();
+    }
+  }
+}
+
+if ($("refreshDriveBtn")) $("refreshDriveBtn").onclick = loadDriveFiles;
+if ($("formsSearch")) $("formsSearch").oninput = renderForms;
+
+function formatDriveDate(value) {
+  const d = new Date(value);
+  return Number.isNaN(d.getTime()) ? "—" : d.toLocaleString();
+}
+function formatDriveSize(value) {
+  const b = Number(value);
+  if (!Number.isFinite(b)) return "—";
+  if (b < 1024) return `${b} B`;
+  if (b < 1024 * 1024) return `${(b / 1024).toFixed(1)} KB`;
+  return `${(b / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+function renderForms() {
+  if (!$("formsSearch") || !$("formsBody")) return;
+  const q = $("formsSearch").value.trim().toLowerCase();
+  const list = driveFiles.filter(f => !q || String(f.name || "").toLowerCase().includes(q));
+  let statusText = "";
+  if (driveLoading) statusText = "Loading files from Google Drive…";
+  else if (driveError) statusText = driveError;
+  else if (!list.length) statusText = q ? "No files match your search." : "No files found in the Google Drive folder.";
+
+  $("formsBody").innerHTML = driveLoaded && list.length ? list.map(f => {
+    return `<tr>
+      <td><strong>${escapeHtml(f.name)}</strong></td>
+      <td>${escapeHtml(f.folderLabel || "SCHOOL FORMS")}</td>
+      <td>${escapeHtml(formatDriveDate(f.lastModifiedDateTime))}</td>
+      <td>${escapeHtml(formatDriveSize(f.size))}</td>
+      <td class="drive-actions">
+        <button class="btn btn-primary btn-sm" data-drive-dl="${escapeHtml(f.id)}">Download</button>
+        ${f.webUrl ? `<a class="btn btn-sm" href="${escapeHtml(f.webUrl)}" target="_blank" rel="noopener noreferrer">Open in Drive</a>` : ""}
+      </td>
+    </tr>`;
+  }).join("") : `<tr><td colspan="5" class="${driveError ? "empty" : "loader"}">${escapeHtml(statusText)}</td></tr>`;
+
+  $("formsBody").querySelectorAll("[data-drive-dl]").forEach(btn => {
+    btn.onclick = () => {
+      const file = driveFiles.find(f => f.id === btn.getAttribute("data-drive-dl"));
+      if (file) handleDriveDownload(file, btn);
+    };
+  });
+}
+
+async function downloadDriveFile(file) {
+  const data = await apiPost({ action: "download_drive_file", token: sessionToken, fileId: file.id });
+  if (data.status !== "success" || !data.file || !data.file.base64Data) {
+    throw new Error(data.message || "Download failed.");
+  }
+  const binary = atob(data.file.base64Data);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  const blob = new Blob([bytes], { type: data.file.mimeType || "application/octet-stream" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = data.file.name || file.name || "download";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+
+async function handleDriveDownload(file, btn) {
+  const original = btn.textContent;
+  btn.disabled = true; btn.textContent = "Downloading…";
+  try {
+    await downloadDriveFile(file);
+    toast("Download complete.", "ok");
+  } catch (err) {
+    toast(err.message || "Download failed.", "err");
+  } finally {
+    btn.disabled = false; btn.textContent = original;
+  }
+}
+
+/* upload (Main Admin) */
+if ($("uploadBtn")) $("uploadBtn").onclick = async () => {
+  clearMsg("uploadMsg");
+  const file = $("uploadFile").files[0];
+  if (!file) { showMsg("uploadMsg", "Choose a file to upload."); return; }
+  const btn = $("uploadBtn");
+  btn.disabled = true; btn.textContent = "Uploading…";
+
+  const reader = new FileReader();
+  reader.onload = async () => {
+    try {
+      const base64Data = reader.result.split(",")[1];
+      const data = await apiPost({
+        action: "upload_drive_file",
+        token: sessionToken,
+        fileName: file.name,
+        mimeType: file.type || "application/octet-stream",
+        base64Data: base64Data
+      });
+      if (data.status === "success") {
+        showMsg("uploadMsg", `${file.name} uploaded successfully to Google Drive.`, true);
+        toast("Upload complete.", "ok");
+        $("uploadFile").value = "";
+        loadDriveFiles();
+      } else {
+        throw new Error(data.message || "Upload failed.");
+      }
+    } catch (err) {
+      showMsg("uploadMsg", err.message || "Upload failed.");
+    } finally {
+      btn.disabled = false; btn.textContent = "Upload to Google Drive";
+    }
+  };
+  reader.onerror = () => {
+    showMsg("uploadMsg", "Failed to read file.");
+    btn.disabled = false; btn.textContent = "Upload to Google Drive";
+  };
+  reader.readAsDataURL(file);
+};
+
+/* ---------- init ---------- */
+(function init() {
+  applyPalette(localStorage.getItem("edusystem_palette") || "1");
+  applyTheme(localStorage.getItem("edusystem_theme") || "system");
+  sessionToken = localStorage.getItem("edusystem_token") || "";
+  try { sessionUser = JSON.parse(localStorage.getItem("edusystem_user") || "null"); } catch (e) { sessionUser = null; }
+  if (sessionToken && sessionUser && sessionValid()) {
+    enterApp();
+  } else if (sessionToken) {
+    signOut();
+  }
+})();
+</script>
+</body>
+</html>
