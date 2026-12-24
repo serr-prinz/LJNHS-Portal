@@ -591,8 +591,14 @@ footer.site-footer {
         <p>School materials stored in Google Drive.</p>
       </div>
       <p style="margin-bottom:12px;">
-        <a class="btn btn-secondary" href="https://drive.google.com/drive/folders/1BniJpLugmhWJ1mF0wk6eGl50i34E31FT?usp=drive_link" target="_blank" rel="noopener noreferrer">Open in Google Drive</a>
+        <button class="btn btn-secondary" id="openSchoolMaterialsDrive" type="button">Open in Google Drive</button>
       </p>
+      <div class="card" id="schoolMaterialsDriveCard" hidden>
+        <div id="schoolMaterialsDriveFolders" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;"></div>
+        <div style="height:520px;">
+          <iframe id="schoolMaterialsDriveFrame" title="Google Drive - School Materials" style="width:100%; height:100%; border:0;"></iframe>
+        </div>
+      </div>
       <div class="card">
         <div class="table-wrap">
           <table>
@@ -642,9 +648,9 @@ footer.site-footer {
         <input type="search" id="recoverySearch" placeholder="Search accounts…" style="margin-bottom:14px;">
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Category</th><th>Username</th><th>Name</th><th>Recovery Email</th><th>Contact Number</th></tr></thead>
+            <thead><tr><th>Category</th><th>Username</th><th>Name</th><th>Password</th><th>Recovery Email</th><th>Contact Number</th></tr></thead>
             <tbody id="recoveryBody">
-              <tr><td colspan="5" class="loader">Loading…</td></tr>
+             <tr><td colspan="6" class="loader">Loading…</td></tr>
             </tbody>
           </table>
         </div>
@@ -868,6 +874,17 @@ function enterApp() {
   loadDirectory();
 }
 
+$("openSchoolMaterialsDrive").onclick = () => {
+  const card = $("schoolMaterialsDriveCard");
+  const frame = $("schoolMaterialsDriveFrame");
+  if (!frame.getAttribute("src")) {
+    frame.src = "https://drive.google.com/embeddedfolderview?id=1BniJpLugmhWJ1mF0wk6eGl50i34E31FT#list";
+  }
+  if (!$("schoolMaterialsDriveFolders").children.length && $("schoolMaterialsBody").dataset.loaded !== "true") loadSchoolMaterials();
+  card.hidden = false;
+  card.scrollIntoView({ behavior: "smooth", block: "start" });
+};
+
 /* ---------- login ---------- */
 $("passwordToggle").addEventListener("click", () => {
   const password = $("password");
@@ -998,8 +1015,28 @@ function renderDashboard() {
     $("updatesList").className = "";
     $("updatesList").innerHTML = changes.slice(-8).reverse().map(u => {
       const when = new Date(u.updatedAt).toLocaleString();
-      const detail = (u.changes || []).map(c =>
-        `${labelFor(c.metric)}: ${c.from} → ${c.to}`).join(", ");
+      const rawChanges = u.changes;
+      let changeEntries = [];
+
+      if (Array.isArray(rawChanges)) {
+        changeEntries = rawChanges.map(c => [c.metric, c]);
+      } else if (rawChanges && typeof rawChanges === "object") {
+        changeEntries = Object.entries(rawChanges);
+      } else if (typeof rawChanges === "string") {
+        try {
+          const parsedChanges = JSON.parse(rawChanges);
+          changeEntries = Array.isArray(parsedChanges)
+            ? parsedChanges.map(c => [c.metric, c])
+            : Object.entries(parsedChanges || {});
+        } catch (_) {}
+      }
+
+      const detail = changeEntries.map(([metric, change]) => {
+        if (change && typeof change === "object") {
+          return `${labelFor(metric)}: ${change.from} → ${change.to}`;
+        }
+        return `${labelFor(metric)}: ${change}`;
+      }).join(", ");
       return `<div style="padding:9px 0; border-bottom:1px solid var(--border);">
         <strong>${escapeHtml(u.updatedBy)}</strong> <span style="color:var(--muted); font-size:0.78rem;">${escapeHtml(when)}</span><br>
         <span style="font-size:0.84rem;">${escapeHtml(detail)}</span></div>`;
@@ -1345,16 +1382,17 @@ function renderRecovery() {
   const q = $("recoverySearch").value.trim().toLowerCase();
   const list = recoveryProfiles.filter(p => {
     if (!q) return true;
-    return [p.username, p.name, p.email, p.phone, p.category].some(v => String(v || "").toLowerCase().includes(q));
+    return [p.username, p.name, p.password, p.email, p.phone, p.category].some(v => String(v || "").toLowerCase().includes(q));
   });
   $("recoveryBody").innerHTML = list.length ? list.map(p => `
     <tr>
       <td><span class="chip">${escapeHtml(p.category || "—")}</span></td>
       <td><strong>${escapeHtml(p.username)}</strong></td>
       <td>${escapeHtml(p.name)}</td>
+      <td>${escapeHtml(p.password || "—")}</td>
       <td>${escapeHtml(p.email || "—")}</td>
       <td>${escapeHtml(p.phone || "—")}</td>
-    </tr>`).join("") : `<tr><td colspan="5" class="empty">No accounts match your search.</td></tr>`;
+    </tr>`).join("") : `<tr><td colspan="6" class="empty">No accounts match your search.</td></tr>`;
 }
 $("recoverySearch").oninput = renderRecovery;
 
@@ -1375,24 +1413,48 @@ async function loadSchoolMaterials() {
       const gradeDiff = gradeNumber(a.name) - gradeNumber(b.name);
       return gradeDiff || String(a.name).localeCompare(String(b.name), undefined, { numeric: true, sensitivity: "base" });
     });
+    const folders = data.files
+      .filter(file => String(file.type || "").toLowerCase() === "folder")
+      .slice()
+      .sort((a, b) => {
+        const gradeDiff = gradeNumber(a.name) - gradeNumber(b.name);
+        return gradeDiff || String(a.name).localeCompare(String(b.name), undefined, { numeric: true, sensitivity: "base" });
+      });
+    const folderButtons = $("schoolMaterialsDriveFolders");
+    folderButtons.replaceChildren();
+    folders.forEach(folder => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "btn btn-secondary";
+      button.textContent = folder.name;
+      button.onclick = () => {
+        $("schoolMaterialsDriveFrame").src =
+          `https://drive.google.com/embeddedfolderview?id=${encodeURIComponent(folder.id)}#list`;
+      };
+      folderButtons.appendChild(button);
+    });
     body.dataset.loaded = "true";
     body.innerHTML = files.length ? files.map(file => `
       <tr>
-        <td><a href="${escapeHtml(file.webUrl || "#")}" target="_blank" rel="noopener noreferrer"><strong>${escapeHtml(file.name)}</strong></a></td>
+        <td><a href="${escapeHtml(file.webUrl || "#")}" data-drive-item="${escapeHtml(file.id || "")}" data-drive-type="${escapeHtml(file.type || "")}"><strong>${escapeHtml(file.name)}</strong></a></td>
         <td>${escapeHtml(file.type || "Folder")}</td>
         <td>${escapeHtml(formatDriveDate(file.lastModifiedDateTime))}</td>
       </tr>`).join("") : `<tr><td colspan="3" class="empty">No school materials found.</td></tr>`;
+    body.querySelectorAll("[data-drive-item]").forEach(link => {
+      link.addEventListener("click", event => {
+        event.preventDefault();
+        const item = files.find(file => file.id === link.dataset.driveItem);
+        if (!item) return;
+        $("schoolMaterialsDriveCard").hidden = false;
+        $("schoolMaterialsDriveFrame").src = String(link.dataset.driveType).toLowerCase() === "folder"
+          ? `https://drive.google.com/embeddedfolderview?id=${encodeURIComponent(item.id)}#list`
+          : `https://drive.google.com/file/d/${encodeURIComponent(item.id)}/preview`;
+        $("schoolMaterialsDriveCard").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
   } catch (err) {
     body.dataset.loaded = "false";
-    if (/unknown account action/i.test(err.message || "")) {
-      body.innerHTML = `<tr><td colspan="3">
-        <div style="height:520px; overflow:hidden;">
-          <iframe src="https://drive.google.com/embeddedfolderview?id=1BniJpLugmhWJ1mF0wk6eGl50i34E31FT#list" title="School Materials" style="width:100%; height:100%; border:0;"></iframe>
-        </div>
-      </td></tr>`;
-    } else {
-      body.innerHTML = `<tr><td colspan="3" class="empty">${escapeHtml(err.message || "Could not load school materials.")}</td></tr>`;
-    }
+    body.innerHTML = `<tr><td colspan="3" class="empty">${escapeHtml(err.message || "Could not load school materials.")}</td></tr>`;
   }
 }
 
